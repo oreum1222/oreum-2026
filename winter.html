@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>2027 겨울학기 라인업 먼저 보기 | [오름] 국어</title>
-<meta name="description" content="이번 겨울, 어떤 강의가 열리는지는 확정됐습니다. 시간표와 담당 강사는 순차 공개됩니다."/>
-<meta property="og:title" content="2027 겨울학기 라인업 먼저 보기 | [오름] 국어"/>
-<meta property="og:description" content="겨울 강의 라인업 선공개. 시간표와 담당 강사는 순차 공개됩니다."/>
+<title>2027 겨울학기 시간표 | [오름] 국어</title>
+<meta name="description" content="[오름] 국어 2027 겨울학기 시간표. 학년별 강좌와 요일, 시간, 담당 강사를 확인하세요."/>
+<meta property="og:title" content="2027 겨울학기 시간표 | [오름] 국어"/>
+<meta property="og:description" content="학년별 강좌와 요일, 시간, 담당 강사. 수강 신청 접수 중."/>
 <meta property="og:image" content="https://class.oreumyak.com/og-image-v2.png"/>
 <link rel="icon" href="favicon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -102,6 +102,49 @@
   footer{border-top:1px solid var(--line);background:rgba(255,255,255,.5);}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:28px 22px;color:var(--muted);font-size:13px;max-width:860px;}
   @media(prefers-reduced-motion:reduce){.chip,.live .dot,.cta .p,.course{animation:none;}}
+  .live{text-decoration:none;}
+  .hero .sub b{color:var(--green);}
+  /* 강좌별 반 */
+  .slots{display:flex;flex-direction:column;gap:6px;margin-top:14px;}
+  .slot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;background:#f3f8f5;border:1px solid var(--line);border-radius:10px;padding:8px 12px;}
+  .slot .d{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:7px;background:var(--green);color:#fff;font-weight:800;font-size:13px;}
+  .slot .t{font-weight:700;font-variant-numeric:tabular-nums;}
+  .slot .w{font-weight:700;color:var(--green);}
+  .slot .x{color:var(--muted);font-size:12.5px;margin-left:auto;}
+  .slot.rec{border-color:var(--gold);background:#fbf5e6;}
+  .slot.rec .w::after{content:' ★ 권장';color:var(--gold);font-size:12px;}
+  .course.key .slot{background:rgba(255,255,255,.06);border-color:rgba(125,238,178,.28);color:#e6f1ea;}
+  .course.key .slot .d{background:#7deeb2;color:#0c2418;}
+  .course.key .slot .w{color:#7deeb2;}
+  .course.key .slot .x{color:#9fc4ad;}
+  .sold{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:#c0392b;border-radius:6px;padding:2px 8px;letter-spacing:.04em;vertical-align:1px;}
+  .slot.shut .t,.slot.shut .w{color:#9aa8a0;text-decoration:line-through;}
+  .cl.shut{opacity:.55;}
+  .cl .sold{font-size:10.5px;padding:1px 6px;margin-left:2px;}
+  /* 수강 신청 확인 창 */
+  .ask{border:0;border-radius:18px;padding:30px 24px 24px;width:min(420px,92vw);box-shadow:0 24px 60px rgba(10,30,20,.3);color:var(--ink);}
+  .ask::backdrop{background:rgba(12,30,20,.45);}
+  .ask-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:6px;}
+  .ask-k{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--green);letter-spacing:.04em;}
+  .ask h3{margin:0;font-family:'Hahmlet',serif;font-size:21px;line-height:1.4;word-break:keep-all;}
+  .ask-d{margin:10px 0 20px;font-size:14px;color:#4a5e52;line-height:1.7;word-break:keep-all;}
+  .ask-b{display:flex;flex-direction:column;gap:8px;}
+  .ask-b .go,.ask-b .no{display:block;text-align:center;text-decoration:none;font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:14px;cursor:pointer;}
+  .ask-b .go{background:var(--green);color:#fff;border:0;}
+  .ask-b .no{background:#fff;color:var(--ink);border:1px solid var(--line);}
+  .ask-b .no:hover{border-color:var(--green);background:var(--green-soft);}
+  .slot.none{color:var(--muted);font-weight:600;}
+  /* 주간 시간표 */
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:-4px 0 12px;}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+  .lg-t,.cl.t{background:#3a6a9e;} .lg-2,.cl.g2{background:#2d7f80;} .lg-3,.cl.g3{background:#1f2a44;} .lg-m,.cl.m{background:#5c5896;}
+  .week{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;}
+  .day h3{margin:0 0 8px;text-align:center;font-family:'Hahmlet',serif;font-size:17px;padding:8px 0;border-bottom:2px solid var(--green);}
+  .cl{color:#fff;border-radius:10px;padding:9px 10px;margin-bottom:7px;font-size:12px;line-height:1.45;}
+  .cl b{display:block;font-size:13.5px;}
+  .cl .o{color:#ffd27a;font-weight:700;}
+  @media(min-width:760px){ main.wrap{max-width:680px;} #week{width:min(1040px,94vw);margin-left:50%;transform:translateX(-50%);} }
+  @media(max-width:759px){ .week{grid-template-columns:1fr;} .day h3{text-align:left;padding-left:4px;} .day .list{display:grid;grid-template-columns:1fr 1fr;gap:7px;} .cl{margin:0;} }
 </style>
 <script src="analytics.js" defer></script>
 </head>
@@ -114,9 +157,9 @@
 <main class="wrap">
   <section class="hero">
     <span class="eyebrow">2027 겨울학기</span>
-    <h1>이번 겨울, 열릴 강의를<br><em>가장 먼저</em> 공개합니다</h1>
-    <p class="sub">어떤 강의가 열리는지는 확정됐습니다.<br>담당 강사와 시간표는 지금 마지막 조율 중 — 순차 공개됩니다.</p>
-    <span class="live"><span class="dot"></span> 시간표와 강사진 공개 준비 중</span>
+    <h1>2027 겨울학기<br><em>시간표</em>를 공개합니다</h1>
+    <p class="sub">고등부는 평일 저녁에 수학, 영어가 몰려 있어 국어는 <b>오전 10시</b>를 중심으로 짰습니다.<br>예비 고3 수능 정규반은 1월 1일(금), 그 밖의 반은 1월 5일 주에 개강합니다.</p>
+    <a class="live" href="#week"><span class="dot"></span> 수강 신청 접수 중, 주간 시간표 보기</a>
   </section>
 
   <section class="band"><div class="band-inner"><h2 class="band-t">전교 유일 100점을 만든 선생님들이, <em>이번 겨울에도</em> 그대로</h2><div class="band-fig"><img src="assets/winter-band.png" alt="오름 국어 강사진"/><div class="band-hit"><button type="button" aria-label="해솔T 소개 보기"></button><button type="button" aria-label="지연T 소개 보기"></button><button type="button" aria-label="은규T 소개 보기"></button><button type="button" aria-label="가경T 소개 보기"></button><button type="button" aria-label="예담T 소개 보기"></button><button type="button" aria-label="원철T 소개 보기"></button></div></div><div class="band-hint">사진 속 선생님을 누르면 소개가 나타납니다</div></div><div class="cred-row"><div class="cred"><b>해솔T</b><p>중등부 전담</p><p>오직 중등부만을 위한 세심한 케어</p><p>파격적 성적 상승</p></div><div class="cred"><b>지연T</b><p>고등학교 교사 17년</p><p>대치 행복한3월 입시 컨설턴트</p><p>수리고/용호고 담당</p></div><div class="cred"><b><small>부원장</small>은규T</b><p>메가스터디 김가경T 연구실장 5년</p><p>성균관대 국어국문학 석사 수료</p><p>산본고/군포고/흥진고 담당</p></div><div class="cred on"><b><small>원장</small>가경T</b><p>메가스터디 MEXX 대치 출강</p><p>메가스터디 수능 국어 모의고사 출제</p><p>전) 메가스터디 러셀/메가스터디 출강</p></div><div class="cred"><b>예담T</b><p>국어국문학 전공</p><p>국어 전교 1등 출신</p><p>산본고/군포중앙고 담당</p></div><div class="cred"><b>원철T</b><p>약술형 논술 전담</p><p>흥진고 담당</p></div></div>
@@ -127,22 +170,27 @@
     <div class="course key"><span class="cbadge">겨울 핵심</span>
       <h3 class="cname">[통합] 현대문법</h3>
       <p class="cdesc">품사부터 음운까지, 고등 문법의 큰 틀을 겨울에 세웁니다. 딱 하나만 듣는다면 이 강의부터.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
+      <div class="slots" data-k="hm1"></div>
     </div>
     <div class="course">
       <h3 class="cname">[통합] 문학개념어</h3>
       <p class="cdesc">고등 문학은 개념어로 묻고 개념어로 답합니다. 고1 내신과 모의고사의 첫 기둥.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
+      <div class="slots" data-k="mk1"></div>
     </div>
     <div class="course">
       <h3 class="cname">[통합] 독해기초</h3>
       <p class="cdesc">수능 국어 비문학을 받치는 읽는 힘. 기본이 끝난 학생의 다음 걸음.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
+      <div class="slots" data-k="dk"></div>
     </div>
     <div class="course">
       <h3 class="cname">[통합] 고전문학</h3>
       <p class="cdesc">낯선 옛말이 익숙해질 때까지. 고전 시가와 산문을 겨울에 미리 만납니다.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
+      <div class="slots" data-k="gj1"></div>
+    </div>
+    <div class="course">
+      <h3 class="cname">[예비 고1] 모의고사 클리닉</h3>
+      <p class="cdesc">풀고 끝나는 모의고사가 아니라, 틀린 이유까지 잡는 시간. 사전 등록한 예비 고1 대상으로 12월에 진행하며, 3회 결과를 모아 개별 진단지를 드립니다.</p>
+      <div class="slots" data-k="clinic"></div>
     </div>
   </section>
 
@@ -151,17 +199,17 @@
     <div class="course key"><span class="cbadge">겨울 핵심</span>
       <h3 class="cname">[고2] 수능반</h3>
       <p class="cdesc">수능 문학을 실제로 풀며, 모의고사와 수능을 함께 준비합니다. 수능 비중을 늘리는 학생의 기본 축.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
+      <div class="slots" data-k="sn2"></div>
     </div>
     <div class="course">
       <h3 class="cname">[고2] 문학개념어</h3>
       <p class="cdesc">1학기 내신이 문학입니다. 개념어가 안 돼 있다면 겨울의 1순위.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
+      <div class="slots" data-k="mk2"></div>
     </div>
     <div class="course">
       <h3 class="cname">[고2] 고전문학</h3>
       <p class="cdesc">1학기 문학 내신에서 가장 까다로운 고전문학을 겨울에 미리 끝냅니다. 내신 특화 심화.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
+      <div class="slots" data-k="gj2"></div>
     </div>
   </section>
 
@@ -170,17 +218,12 @@
     <div class="course key"><span class="cbadge">겨울 핵심</span>
       <h3 class="cname">[고3] 수능정규반</h3>
       <p class="cdesc">기출과 모의고사를 축으로 수능 국어 전 영역의 틀을 세우는 정규 과정. 금요일 저녁과 토요일 아침 두 반으로 열립니다.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
+      <div class="slots" data-k="sn3"></div>
     </div>
     <div class="course">
       <h3 class="cname">[고3] 현대문법</h3>
       <p class="cdesc">산본고, 군포고, 용호고는 3학년 1학기 내신이 문법 중심의 화법과 언어. 겨울에 큰 틀을 끝냅니다.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
-    </div>
-    <div class="course">
-      <h3 class="cname">모의고사 클리닉</h3>
-      <p class="cdesc">풀고 끝나는 모의고사가 아니라, 틀린 이유까지 잡는 시간.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
+      <div class="slots" data-k="hm3"></div>
     </div>
   </section>
 
@@ -189,18 +232,47 @@
     <div class="course">
       <h3 class="cname">중2, 중3 중등 국어</h3>
       <p class="cdesc">연합반과 학교별 반으로 기본기부터 심화까지. 겨울에 고등 국어의 바탕을 만듭니다.</p>
-      <div class="cchips"><span class="chip"><span class="q">?</span>담당 강사 공개 예정</span><span class="chip"><span class="q">?</span>시간표 공개 예정</span></div>
+      <div class="slots" data-k="mid"></div>
     </div>
   </section>
 
-  <div class="notice">전교 유일 100점을 만든 그 교실의 겨울입니다.<br>시간표와 담당 강사가 확정되는 즉시, <b>이 페이지에서 가장 먼저</b> 공개합니다.</div>
+  <section class="sec" id="week"><div class="sec-h"><h2>주간 시간표</h2><span>요일별로 한눈에</span></div><div class="legend"><span><i class="lg-t"></i>통합반</span><span><i class="lg-2"></i>예비 고2</span><span><i class="lg-3"></i>고3/N수</span><span><i class="lg-m"></i>중등</span></div><div class="week" id="weekGrid"></div></section>
+  <div class="notice">통합반은 학년 구분 없이 함께 듣는 반입니다. ★ 표시는 권장 반입니다.<br>강의실 좌석만큼만 열리니, <b>원하는 요일과 시간이 있다면 지금 신청</b>하세요.</div>
 
   <div class="cta">
-    <a class="p" href="http://pf.kakao.com/_ksxaCn/chat" target="_blank" rel="noopener">공개 소식 먼저 받기</a>
+    <a class="p" href="#" role="button" data-enroll>수강 신청하기</a>
+    <a class="s" href="https://forms.gle/Aq6qqDsu7NkQ2Syn9" target="_blank" rel="noopener">사전 등록 ([오름] 패스)</a>
     <a class="s" href="finder.html">우리 아이 강의 찾기</a>
   </div>
-  <p class="mini">수강 상담과 자리 예약은 공개 전에도 가능합니다. 카카오톡으로 문의해 주세요.</p>
+  <p class="mini">수강 신청은 사전 등록 학생부터 받습니다. 상담 031-391-7452 / 문자 010-2452-7452 / <a href="http://pf.kakao.com/_ksxaCn/chat" target="_blank" rel="noopener">카카오톡 문의</a><br>군포시 산본로386번길 5-27 본관 2층</p>
 </main>
+<dialog class="ask" id="enrollAsk" aria-labelledby="askT">
+  <button type="button" class="ask-x" data-close aria-label="닫기">×</button>
+  <div class="ask-step" data-step="1">
+    <p class="ask-k">수강 신청</p>
+    <h3 id="askT">[오름] 국어 재원생인가요?</h3>
+    <p class="ask-d">수강 신청은 지금 재원생과 사전 등록 학생만 받고 있습니다.</p>
+    <div class="ask-b"><button type="button" class="go" data-to="3">네, 재원생입니다</button><button type="button" class="no" data-to="2">아니요, 비재원생입니다</button></div>
+  </div>
+  <div class="ask-step" data-step="2" hidden>
+    <p class="ask-k">비재원생</p>
+    <h3>사전 등록을 하셨나요?</h3>
+    <p class="ask-d">사전 등록을 마친 학생은 바로 수강 신청할 수 있습니다.</p>
+    <div class="ask-b"><button type="button" class="go" data-to="3">네, 사전 등록했습니다</button><button type="button" class="no" data-to="4">아니요, 아직 안 했습니다</button></div>
+  </div>
+  <div class="ask-step" data-step="3" hidden>
+    <p class="ask-k">수강 신청 안내</p>
+    <h3>문자로 받은 링크로 신청해 주세요</h3>
+    <p class="ask-d">수강 신청 링크는 학원에서 문자로 보내 드렸습니다. 문자를 받지 못하셨다면 카카오톡으로 문의해 주세요. 바로 안내해 드립니다.</p>
+    <div class="ask-b"><a class="go" href="http://pf.kakao.com/_ksxaCn/chat" target="_blank" rel="noopener">카카오톡으로 문의</a><button type="button" class="no" data-close>닫기</button></div>
+  </div>
+  <div class="ask-step" data-step="4" hidden>
+    <p class="ask-k">사전 등록 먼저</p>
+    <h3>사전 등록을 먼저 해 주세요</h3>
+    <p class="ask-d">수강 신청은 사전 등록 학생부터 받습니다. 사전 등록을 하면 [오름] 패스가 만들어지고, 학년별 추천 강좌를 안내해 드립니다.</p>
+    <div class="ask-b"><a class="go" href="https://forms.gle/Aq6qqDsu7NkQ2Syn9" target="_blank" rel="noopener">사전 등록하기</a><a class="no" href="http://pf.kakao.com/_ksxaCn/chat" target="_blank" rel="noopener">카카오톡으로 문의</a></div>
+  </div>
+</dialog>
 
 <footer><div class="wrap">
   <span>[오름] 국어</span>
@@ -215,6 +287,76 @@
       for(var j=0;j<creds.length;j++){creds[j].classList.toggle('on',i===j);}
     });
   })(i);}
+})();
+</script>
+<script>
+(function(){
+  // 2027 겨울학기 시간표 (12/2 전체 시간표 기준). k = 이 반이 표시될 강좌 카드, r = 권장 반을 표시할 카드
+  var C=[
+   ['화','10:00–13:00','고전문학','예담T','g2','예비 고2','1/5',['gj2']],
+   ['화','14:00–17:00','문학개념어','예담T','t','통합반','1/5',['mk1','mk2']],
+   ['수','10:00–13:00','문학개념어','지연T','t','통합반','1/6',['mk1','mk2']],
+   ['수','10:00–13:00','문학개념어','원철T','t','통합반','1/6',['mk1','mk2']],
+   ['수','14:00–17:30','현대문법','지연T','t','통합반','1/6',['hm1','hm3']],
+   ['목','10:00–13:00','고전문학','은규T','g2','예비 고2','1/7',['gj2']],
+   ['목','14:00–17:00','독해기초','은규T','t','통합반','1/7',['dk']],
+   ['목','14:00–17:00','예비 고2 수능반','가경T','g2','예비 고2','1/7',['sn2']],
+   ['금','10:00–13:00','문학개념어','은규T','t','예비 고1 전용','1/8',['mk1']],
+   ['금','10:00–13:30','현대문법','가경T','t','통합반','1/8',['hm1','hm3'],[],1],
+   ['금','14:00–17:30','현대문법','은규T','t','통합반','1/8',['hm1','hm3']],
+   ['금','14:00–17:00','문학개념어','가경T','t','통합반','1/8',['mk1','mk2'],['mk2']],
+   ['금','18:00–21:00','수능 정규반','가경T','g3','고3/N수','1/1',['sn3']],
+   ['토','09:00–12:00','수능 정규반','가경T','g3','고3/N수','1/2',['sn3']],
+   ['토','10:00–13:30','현대문법','예담T','t','통합반','1/9',['hm1','hm3']],
+   ['토','10:00–13:00','중등 연합 특강','해솔T','m','중3','1/2',['mid']],
+   ['토','14:00–17:00','고전문학','은규T','g2','예비 고2','1/9',['gj2']],
+   ['토','14:00–17:00','중등 연합 특강','해솔T','m','중2','1/2',['mid']],
+   ['토','14:00–17:00','고전문학','예담T','t','통합반','1/9',['gj1']],
+   ['토','18:00–21:00','독해기초','예담T','t','통합반','1/9',['dk']],
+   ['일','10:00–13:30','현대문법','은규T','t','통합반','1/10',['hm1','hm3']],
+   ['일','10:00–13:00','고전문학','지연T','g2','예비 고2','1/10',['gj2']],
+   ['일','10:00–13:00','문학개념어','원철T','t','통합반','1/10',['mk1','mk2']],
+   ['일','14:00–17:00','독해기초','지연T','t','통합반','1/10',['dk']],
+   ['일','14:00–17:00','문학개념어','은규T','t','통합반','1/10',['mk1','mk2']]
+  ];
+  var DAYS=['화','수','목','금','토','일'], ord=function(d){return DAYS.indexOf(d);};
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  // 강좌 카드
+  var boxes=document.querySelectorAll('.slots');
+  for(var i=0;i<boxes.length;i++){
+    var k=boxes[i].getAttribute('data-k'), rows=C.filter(function(c){return c[7].indexOf(k)>=0;});
+    rows.sort(function(a,b){return ord(a[0])-ord(b[0])||a[1].localeCompare(b[1]);});
+    var h='';
+    rows.forEach(function(c){
+      var rec=c[8]&&c[8].indexOf(k)>=0, shut=c[9];
+      h+='<div class="slot'+(rec?' rec':'')+(shut?' shut':'')+'"><span class="d">'+c[0]+'</span><span class="t">'+c[1]+'</span><span class="w">'+esc(c[3])+'</span>'+(shut?'<span class="sold">마감</span>':'')+'<span class="x">'+esc(c[5])+', '+c[6]+' 개강</span></div>';
+    });
+    if(!rows.length) h='<div class="slot none">반과 일정은 상담 후 안내합니다</div>';
+    boxes[i].innerHTML=h;
+  }
+  // 주간 시간표
+  var g=document.getElementById('weekGrid'), out='';
+  DAYS.forEach(function(d){
+    var rows=C.filter(function(c){return c[0]===d;}).sort(function(a,b){return a[1].localeCompare(b[1]);});
+    out+='<div class="day"><h3>'+d+'</h3><div class="list">';
+    rows.forEach(function(c){out+='<div class="cl '+c[4]+(c[9]?' shut':'')+'"><b>'+esc(c[2])+(c[9]?' <span class="sold">마감</span>':'')+'</b>'+c[1]+'<br>'+esc(c[3])+' / '+esc(c[5])+'<br><span class="o">'+c[6]+' 개강</span></div>';});
+    out+='</div></div>';
+  });
+  g.innerHTML=out;
+})();
+
+</script>
+<script>
+(function(){
+  var d=document.getElementById('enrollAsk'); if(!d||!d.showModal) return;
+  function step(n){var st=d.querySelectorAll('.ask-step');for(var i=0;i<st.length;i++){st[i].hidden=st[i].getAttribute('data-step')!==String(n);}}
+  document.querySelectorAll('[data-enroll]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();step(1);d.showModal();});});
+  d.addEventListener('click',function(e){
+    var t=e.target;
+    if(t===d||t.hasAttribute('data-close')){d.close();return;}
+    if(t.hasAttribute('data-to')){step(t.getAttribute('data-to'));return;}
+    if(t.tagName==='A'){setTimeout(function(){d.close();},50);}
+  });
 })();
 </script>
 </body>
