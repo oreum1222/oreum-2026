@@ -138,13 +138,19 @@
   .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:-4px 0 12px;}
   .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
   .lg-t,.cl.t{background:#3a6a9e;} .lg-2,.cl.g2{background:#2d7f80;} .lg-3,.cl.g3{background:#1f2a44;} .lg-m,.cl.m{background:#5c5896;}
-  .week{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;}
-  .day h3{margin:0 0 8px;text-align:center;font-family:'Hahmlet',serif;font-size:17px;padding:8px 0;border-bottom:2px solid var(--green);}
+  .wk-pc{display:grid;grid-template-columns:52px repeat(6,1fr);column-gap:8px;}
+  .wk-h{text-align:center;font-family:'Hahmlet',serif;font-weight:700;font-size:17px;padding:8px 0;border-bottom:2px solid var(--green);margin-bottom:4px;}
+  .wk-p{display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:1px solid var(--line);padding:10px 0;}
+  .wk-p b{font-size:15px;color:var(--ink);} .wk-p small{font-size:10.5px;color:var(--muted);letter-spacing:.08em;}
+  .wk-c{border-top:1px solid var(--line);padding:10px 0 3px;min-height:40px;}
+  .wk-m{display:none;}
+  .wk-mp{font-size:12px;font-weight:800;color:var(--muted);margin:10px 0 6px;letter-spacing:.04em;}
+  .day h3{margin:0;font-family:'Hahmlet',serif;font-size:17px;padding:8px 4px;border-bottom:2px solid var(--green);}
   .cl{color:#fff;border-radius:10px;padding:9px 10px;margin-bottom:7px;font-size:12px;line-height:1.45;}
   .cl b{display:block;font-size:13.5px;}
   .cl .o{color:#ffd27a;font-weight:700;}
-  @media(min-width:760px){ main.wrap{max-width:680px;} #week{width:min(1040px,94vw);margin-left:50%;transform:translateX(-50%);} }
-  @media(max-width:759px){ .week{grid-template-columns:1fr;} .day h3{text-align:left;padding-left:4px;} .day .list{display:grid;grid-template-columns:1fr 1fr;gap:7px;} .cl{margin:0;} }
+  @media(min-width:760px){ #week{width:min(1040px,94vw);margin-left:50%;transform:translateX(-50%);} }
+  @media(max-width:759px){ .wk-pc{display:none;} .wk-m{display:block;} .day{margin-bottom:14px;} .day .list{display:grid;grid-template-columns:1fr 1fr;gap:7px;} .cl{margin:0;} }
 </style>
 <script src="analytics.js" defer></script>
 </head>
@@ -333,14 +339,25 @@
     if(!rows.length) h='<div class="slot none">반과 일정은 상담 후 안내합니다</div>';
     boxes[i].innerHTML=h;
   }
-  // 주간 시간표
+  // 주간 시간표: 오전(12시 전), 오후(18시 전), 저녁으로 나눈 표 (휴대폰은 요일별 목록 안에서 같은 구분)
   var g=document.getElementById('weekGrid'), out='';
-  DAYS.forEach(function(d){
-    var rows=C.filter(function(c){return c[0]===d;}).sort(function(a,b){return a[1].localeCompare(b[1]);});
-    out+='<div class="day"><h3>'+d+'</h3><div class="list">';
-    rows.forEach(function(c){out+='<div class="cl '+c[4]+(c[9]?' shut':'')+'"><b>'+esc(c[2])+(c[9]?' <span class="sold">마감</span>':'')+'</b>'+c[1]+'<br>'+esc(c[3])+' / '+esc(c[5])+'<br><span class="o">'+c[6]+' 개강</span></div>';});
-    out+='</div></div>';
+  var PER=[['오전','AM'],['오후','PM'],['저녁','EVE']];
+  function per(c){var h=parseInt(c[1],10);return h<12?0:(h<18?1:2);}
+  function card(c){return '<div class="cl '+c[4]+(c[9]?' shut':'')+'"><b>'+esc(c[2])+(c[9]?' <span class="sold">마감</span>':'')+'</b>'+c[1]+'<br>'+esc(c[3])+' / '+esc(c[5])+'<br><span class="o">'+c[6]+' 개강</span></div>';}
+  function cell(d,pi){return C.filter(function(c){return c[0]===d&&per(c)===pi;}).sort(function(a,b){return a[1].localeCompare(b[1]);});}
+  out+='<div class="wk-pc"><div class="wk-h"></div>';
+  DAYS.forEach(function(d){out+='<div class="wk-h">'+d+'</div>';});
+  PER.forEach(function(P,pi){
+    out+='<div class="wk-p"><b>'+P[0]+'</b><small>'+P[1]+'</small></div>';
+    DAYS.forEach(function(d){out+='<div class="wk-c">'+cell(d,pi).map(card).join('')+'</div>';});
   });
+  out+='</div><div class="wk-m">';
+  DAYS.forEach(function(d){
+    out+='<div class="day"><h3>'+d+'</h3>';
+    PER.forEach(function(P,pi){var r=cell(d,pi); if(r.length) out+='<div class="wk-mp">'+P[0]+'</div><div class="list">'+r.map(card).join('')+'</div>';});
+    out+='</div>';
+  });
+  out+='</div>';
   g.innerHTML=out;
 })();
 
