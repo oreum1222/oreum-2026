@@ -101,6 +101,26 @@
   @keyframes credin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
   footer{border-top:1px solid var(--line);background:rgba(255,255,255,.5);}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:28px 22px;color:var(--muted);font-size:13px;max-width:860px;}
+  /* 겨울·크리스마스 장식 (2026-12-10): 머리띠 아래 전구 줄, 상단 눈, 시즌 인사 */
+  .lights{position:absolute;left:0;right:0;bottom:-7px;height:12px;pointer-events:none;
+    background:radial-gradient(circle at 50% 50%,#d9483b 0 3px,transparent 3.6px) 0 0/66px 12px repeat-x,
+               radial-gradient(circle at 50% 50%,#e2b341 0 3px,transparent 3.6px) 22px 0/66px 12px repeat-x,
+               radial-gradient(circle at 50% 50%,#2fb47c 0 3px,transparent 3.6px) 44px 0/66px 12px repeat-x;}
+  .lights::after{content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 50%,rgba(255,236,170,.95) 0 3px,transparent 6px) 11px 0/66px 12px repeat-x,
+               radial-gradient(circle at 50% 50%,rgba(255,236,170,.95) 0 3px,transparent 6px) 55px 0/66px 12px repeat-x;
+    animation:twinkle 2.6s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:1}}
+  .snow{position:absolute;top:0;left:0;right:0;height:820px;overflow:hidden;pointer-events:none;z-index:0;
+    -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);}
+  .snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(13,90,60,.28);animation:fall linear infinite;}
+  @keyframes fall{to{transform:translate3d(var(--dx),840px,0)}}
+  main.wrap{position:relative;z-index:1;}
+  .season{display:block;margin-top:18px;font-family:'Hahmlet',serif;font-size:14px;font-weight:600;color:var(--gold);letter-spacing:.08em;}
+  .season .f{color:#9cc6b0;margin:0 8px;font-size:12px;}
+  @media(max-width:560px){.season{font-size:12px;letter-spacing:.03em;white-space:nowrap}.season .f{margin:0 5px}}
+  .snow i{box-shadow:0 0 3px rgba(13,90,60,.34);}
+  @media(prefers-reduced-motion:reduce){.snow{display:none}.lights::after{animation:none;opacity:.6}}
   @media(prefers-reduced-motion:reduce){.chip,.live .dot,.cta .p,.course{animation:none;}}
   .live{text-decoration:none;}
   .hero .sub b{color:var(--green);}
@@ -157,7 +177,8 @@
 <script src="analytics.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap">
+<div class="snow" aria-hidden="true"></div>
+<header class="top"><div class="lights" aria-hidden="true"></div><div class="wrap">
   <a class="logo" href="index.html"><em>[오름]</em> 국어</a>
   <a class="back" href="finder.html">강의 찾기로 →</a>
 </div></header>
@@ -167,6 +188,7 @@
     <span class="eyebrow">2027 겨울학기</span>
     <h1>2027 겨울학기<br><em>시간표</em>를 공개합니다</h1>
     <a class="live" href="#week"><span class="dot"></span> 수강 신청 접수 중, 주간 시간표 보기</a>
+    <span class="season" aria-hidden="true"><span class="f">❄</span>Merry Christmas &amp; Happy New Year<span class="f">❄</span></span>
   </section>
 
   <section class="band"><div class="band-inner"><h2 class="band-t">전교 유일 100점을 만든 선생님들이, <em>이번 겨울에도</em> 그대로</h2><div class="band-fig"><img src="assets/winter-band.png" alt="오름 국어 강사진"/><div class="band-hit"><button type="button" aria-label="해솔T 소개 보기"></button><button type="button" aria-label="지연T 소개 보기"></button><button type="button" aria-label="은규T 소개 보기"></button><button type="button" aria-label="가경T 소개 보기"></button><button type="button" aria-label="예담T 소개 보기"></button><button type="button" aria-label="원철T 소개 보기"></button></div></div><div class="band-hint">사진 속 선생님을 누르면 소개가 나타납니다</div></div><div class="cred-row"><div class="cred"><b>해솔T</b><p>중등부 전담</p><p>오직 중등부만을 위한 세심한 케어</p><p>파격적 성적 상승</p></div><div class="cred"><b>지연T</b><p>고등학교 교사 17년</p><p>대치 행복한3월 입시 컨설턴트</p><p>수리고/용호고 담당</p></div><div class="cred"><b><small>부원장</small>은규T</b><p>메가스터디 김가경T 연구실장 5년</p><p>성균관대 국어국문학 석사 수료</p><p>산본고/군포고/흥진고 담당</p></div><div class="cred on"><b><small>원장</small>가경T</b><p>메가스터디 MEXX 대치 출강</p><p>메가스터디 수능 국어 모의고사 출제</p><p>전) 메가스터디 러셀/메가스터디 출강</p></div><div class="cred"><b>예담T</b><p>국어국문학 전공</p><p>국어 전교 1등 출신</p><p>산본고/군포중앙고 담당</p></div><div class="cred"><b>원철T</b><p>약술형 논술 전담</p><p>흥진고 담당</p></div></div>
@@ -376,6 +398,15 @@
     if(t.hasAttribute('data-to')){step(t.getAttribute('data-to'));return;}
     if(t.tagName==='A'){setTimeout(function(){d.close();},50);}
   });
+})();
+</script>
+<script>
+(function(){ // 상단 눈 (움직임 줄이기 설정이면 CSS에서 숨김)
+  var box=document.querySelector('.snow'); if(!box) return;
+  var n=window.innerWidth<760?18:34, h='';
+  for(var i=0;i<n;i++){var sz=(2.5+Math.random()*4).toFixed(1), d=(10+Math.random()*12).toFixed(1);
+    h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;opacity:'+(.55+Math.random()*.45).toFixed(2)+';--dx:'+(Math.random()*60-30).toFixed(0)+'px;animation-duration:'+d+'s;animation-delay:-'+(Math.random()*d).toFixed(1)+'s"></i>';}
+  box.innerHTML=h;
 })();
 </script>
 </body>
