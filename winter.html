@@ -118,6 +118,7 @@
   .course.key .slot .w{color:#7deeb2;}
   .course.key .slot .x{color:#9fc4ad;}
   .sold{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:#c0392b;border-radius:6px;padding:2px 8px;letter-spacing:.04em;vertical-align:1px;}
+  .sold.soon{background:#d9822b;}
   .slot.shut .t,.slot.shut .w{color:#9aa8a0;text-decoration:line-through;}
   .cl.shut{opacity:.55;}
   .cl .sold{font-size:10.5px;padding:1px 6px;margin-left:2px;}
@@ -296,14 +297,14 @@
 </script>
 <script>
 (function(){
-  // 2027 겨울학기 시간표 (12/10 전체 시간표 기준: 토 1/2, 일 1/3 개강, 중등 3개 반). k = 이 반이 표시될 강좌 카드, r = 권장 반을 표시할 카드
+  // 10번째 값: 1 = 마감, 2 = 마감 임박 (정원 현황 시트 기준, 12/10). 2027 겨울학기 시간표 (12/10 전체 시간표 기준: 토 1/2, 일 1/3 개강, 중등 3개 반). k = 이 반이 표시될 강좌 카드, r = 권장 반을 표시할 카드
   var C=[
    ['화','10:00–13:00','고전문학','예담T','t','통합반','1/5',['gj1','gj2']],
    ['화','14:00–17:00','문학개념어','예담T','t','통합반','1/5',['mk1','mk2']],
    ['화','10:00–13:00','중등 연합 특강','원철T','m','중2 · 중3','1/5',['mid']],
    ['수','10:00–13:00','문학개념어','지연T','t','통합반','1/6',['mk1','mk2']],
    ['수','10:00–13:00','문학개념어','원철T','t','통합반','1/6',['mk1','mk2']],
-   ['수','14:00–17:30','현대문법','지연T','t','통합반','1/6',['hm1','hm3']],
+   ['수','14:00–17:30','현대문법','지연T','t','통합반','1/6',['hm1','hm3'],[],2],
    ['목','10:00–13:00','고전문학','은규T','t','통합반','1/7',['gj1','gj2']],
    ['목','14:00–17:00','독해기초','은규T','t','통합반','1/7',['dk']],
    ['목','14:00–17:00','예비 고2 수능반','가경T','g2','예비 고2','1/7',['sn2']],
@@ -312,13 +313,13 @@
    ['금','14:00–17:30','현대문법','은규T','t','통합반','1/8',['hm1','hm3']],
    ['금','14:00–17:00','문학개념어','가경T','t','통합반','1/8',['mk1','mk2']],
    ['금','18:00–21:00','수능 정규반','가경T','g3','고3/N수','1/1',['sn3']],
-   ['토','09:00–12:00','수능 정규반','가경T','g3','고3/N수','1/2',['sn3']],
+   ['토','09:00–12:00','수능 정규반','가경T','g3','고3/N수','1/2',['sn3'],[],2],
    ['토','10:00–13:30','현대문법','예담T','t','통합반','1/2',['hm1','hm3']],
    ['토','10:00–13:00','중등 문학개념어','해솔T','m','중3','1/2',['mid']],
    ['토','14:00–17:00','고전문학','은규T','t','통합반','1/2',['gj1','gj2']],
-   ['토','14:00–17:00','중등 문학기초','해솔T','m','중2','1/2',['mid']],
-   ['토','14:00–17:00','고전문학','예담T','t','통합반','1/2',['gj1','gj2']],
-   ['토','18:00–21:00','독해기초','예담T','t','통합반','1/2',['dk']],
+   ['토','14:00–17:00','중등 문학기초','해솔T','m','중2','1/2',['mid'],[],2],
+   ['토','14:00–17:00','고전문학','예담T','t','통합반','1/2',['gj1','gj2'],[],2],
+   ['토','18:00–21:00','독해기초','예담T','t','통합반','1/2',['dk'],[],2],
    ['일','10:00–13:30','현대문법','은규T','t','통합반','1/3',['hm1','hm3']],
    ['일','10:00–13:00','고전문학','지연T','t','통합반','1/3',['gj1','gj2']],
    ['일','10:00–13:00','문학개념어','원철T','t','통합반','1/3',['mk1','mk2']],
@@ -334,8 +335,8 @@
     rows.sort(function(a,b){return ord(a[0])-ord(b[0])||a[1].localeCompare(b[1]);});
     var h='';
     rows.forEach(function(c){
-      var rec=c[8]&&c[8].indexOf(k)>=0, shut=c[9];
-      h+='<div class="slot'+(rec?' rec':'')+(shut?' shut':'')+'"><span class="d">'+c[0]+'</span><span class="t">'+c[1]+'</span><span class="w">'+esc(c[3])+'</span>'+(shut?'<span class="sold">마감</span>':'')+'<span class="x">'+(c[4]==='m'?esc(c[2].replace('중등 ',''))+' · ':'')+esc(c[5])+', '+c[6]+' 개강</span></div>';
+      var rec=c[8]&&c[8].indexOf(k)>=0, shut=c[9]===1, soon=c[9]===2;
+      h+='<div class="slot'+(rec?' rec':'')+(shut?' shut':'')+'"><span class="d">'+c[0]+'</span><span class="t">'+c[1]+'</span><span class="w">'+esc(c[3])+'</span>'+(shut?'<span class="sold">마감</span>':'')+(soon?'<span class="sold soon">마감 임박</span>':'')+'<span class="x">'+(c[4]==='m'?esc(c[2].replace('중등 ',''))+' · ':'')+esc(c[5])+', '+c[6]+' 개강</span></div>';
     });
     if(!rows.length) h='<div class="slot none">반과 일정은 상담 후 안내합니다</div>';
     boxes[i].innerHTML=h;
@@ -344,7 +345,7 @@
   var g=document.getElementById('weekGrid'), out='';
   var PER=[['오전','AM'],['오후','PM'],['저녁','EVE']];
   function per(c){var h=parseInt(c[1],10);return h<12?0:(h<18?1:2);}
-  function card(c){return '<div class="cl '+c[4]+(c[9]?' shut':'')+'"><b>'+esc(c[2])+(c[9]?' <span class="sold">마감</span>':'')+'</b>'+c[1]+'<br>'+esc(c[3])+' / '+esc(c[5])+'<br><span class="o">'+c[6]+' 개강</span></div>';}
+  function card(c){return '<div class="cl '+c[4]+(c[9]===1?' shut':'')+'"><b>'+esc(c[2])+(c[9]===1?' <span class="sold">마감</span>':'')+(c[9]===2?' <span class="sold soon">마감 임박</span>':'')+'</b>'+c[1]+'<br>'+esc(c[3])+' / '+esc(c[5])+'<br><span class="o">'+c[6]+' 개강</span></div>';}
   function cell(d,pi){return C.filter(function(c){return c[0]===d&&per(c)===pi;}).sort(function(a,b){return a[1].localeCompare(b[1]);});}
   out+='<div class="wk-pc"><div class="wk-h"></div>';
   DAYS.forEach(function(d){out+='<div class="wk-h">'+d+'</div>';});
