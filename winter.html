@@ -102,25 +102,25 @@
   footer{border-top:1px solid var(--line);background:rgba(255,255,255,.5);}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:28px 22px;color:var(--muted);font-size:13px;max-width:860px;}
   /* 겨울·크리스마스 장식 (2026-12-10): 머리띠 아래 전구 줄, 상단 눈, 시즌 인사 */
-  .lights{position:absolute;left:0;right:0;bottom:-7px;height:12px;pointer-events:none;
-    background:radial-gradient(circle at 50% 50%,#d9483b 0 3px,transparent 3.6px) 0 0/66px 12px repeat-x,
-               radial-gradient(circle at 50% 50%,#e2b341 0 3px,transparent 3.6px) 22px 0/66px 12px repeat-x,
-               radial-gradient(circle at 50% 50%,#2fb47c 0 3px,transparent 3.6px) 44px 0/66px 12px repeat-x;}
-  .lights::after{content:'';position:absolute;inset:0;
-    background:radial-gradient(circle at 50% 50%,rgba(255,236,170,.95) 0 3px,transparent 6px) 11px 0/66px 12px repeat-x,
-               radial-gradient(circle at 50% 50%,rgba(255,236,170,.95) 0 3px,transparent 6px) 55px 0/66px 12px repeat-x;
-    animation:twinkle 2.6s ease-in-out infinite;}
-  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:1}}
+  /* 머리띠 아래: 금색 실선 위에 따뜻한 빛 알갱이가 은은하게 반짝임 */
+  .lights{position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(176,135,36,.5) 12%,rgba(176,135,36,.5) 88%,transparent);}
+  .lights::before,.lights::after{content:'';position:absolute;left:0;right:0;top:-7px;height:15px;
+    background:radial-gradient(circle at 50% 50%,#fff6dc 0 1.4px,rgba(240,196,98,.55) 2.4px,rgba(240,196,98,0) 7px) 0 50%/132px 15px repeat-x;
+    animation:glow 3.8s ease-in-out infinite;}
+  .lights::after{background-position:66px 50%;animation-delay:-1.9s;}
+  @keyframes glow{0%,100%{opacity:.25}50%{opacity:1}}
+  /* 눈 결정 */
   .snow{position:absolute;top:0;left:0;right:0;height:820px;overflow:hidden;pointer-events:none;z-index:0;
     -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);}
-  .snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(13,90,60,.28);animation:fall linear infinite;}
-  @keyframes fall{to{transform:translate3d(var(--dx),840px,0)}}
+  .snow svg{position:absolute;top:-30px;overflow:visible;filter:drop-shadow(0 0 2px rgba(255,255,255,.9));animation:fall linear infinite;}
+  .snow svg use{stroke:#a7cbbb;}
+  @keyframes fall{to{transform:translate3d(var(--dx),860px,0) rotate(var(--r))}}
   main.wrap{position:relative;z-index:1;}
   .season{display:block;margin-top:18px;font-family:'Hahmlet',serif;font-size:15px;font-weight:600;color:var(--gold);letter-spacing:.02em;}
   .season .f{color:#9cc6b0;margin:0 8px;font-size:12px;}
   @media(max-width:560px){.season{font-size:13.5px;letter-spacing:0;white-space:nowrap}.season .f{margin:0 5px}}
-  .snow i{box-shadow:0 0 3px rgba(13,90,60,.34);}
-  @media(prefers-reduced-motion:reduce){.snow{display:none}.lights::after{animation:none;opacity:.6}}
+  @media(prefers-reduced-motion:reduce){.snow{display:none}.lights::before,.lights::after{animation:none;opacity:.7}}
   @media(prefers-reduced-motion:reduce){.chip,.live .dot,.cta .p,.course{animation:none;}}
   .live{text-decoration:none;}
   .hero .sub b{color:var(--green);}
@@ -401,11 +401,13 @@
 })();
 </script>
 <script>
-(function(){ // 상단 눈 (움직임 줄이기 설정이면 CSS에서 숨김)
+(function(){ // 상단 눈 결정 (움직임 줄이기 설정이면 CSS에서 숨김)
   var box=document.querySelector('.snow'); if(!box) return;
-  var n=window.innerWidth<760?18:34, h='';
-  for(var i=0;i<n;i++){var sz=(2.5+Math.random()*4).toFixed(1), d=(10+Math.random()*12).toFixed(1);
-    h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;opacity:'+(.55+Math.random()*.45).toFixed(2)+';--dx:'+(Math.random()*60-30).toFixed(0)+'px;animation-duration:'+d+'s;animation-delay:-'+(Math.random()*d).toFixed(1)+'s"></i>';}
+  var arm='<g id="arm"><path d="M12 12V1.5M12 4.6 9.7 2.6M12 4.6l2.3-2M12 7.6 10 5.9M12 7.6l2-1.7" fill="none" stroke-width="1.15" stroke-linecap="round"/></g>';
+  var flake='<g id="fk">'+[0,60,120,180,240,300].map(function(r){return '<use href="#arm" transform="rotate('+r+' 12 12)"/>';}).join('')+'</g>';
+  var n=window.innerWidth<760?9:16, h='<svg width="0" height="0" style="position:absolute"><defs>'+arm+flake+'</defs></svg>';
+  for(var i=0;i<n;i++){var sz=(10+Math.random()*12).toFixed(0), d=(14+Math.random()*12).toFixed(1);
+    h+='<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" style="left:'+(Math.random()*100).toFixed(1)+'%;opacity:'+(.55+Math.random()*.4).toFixed(2)+';--dx:'+(Math.random()*80-40).toFixed(0)+'px;--r:'+(Math.random()<.5?'-':'')+(120+Math.random()*240).toFixed(0)+'deg;animation-duration:'+d+'s;animation-delay:-'+(Math.random()*d).toFixed(1)+'s"><use href="#fk"/></svg>';}
   box.innerHTML=h;
 })();
 </script>
