@@ -126,6 +126,24 @@
 @keyframes wnPulse{0%{box-shadow:0 0 0 0 rgba(125,238,178,.55)}70%{box-shadow:0 0 0 14px rgba(125,238,178,0)}100%{box-shadow:0 0 0 0 rgba(125,238,178,0)}}
 @media(max-width:640px){.wn-card{flex-direction:column;align-items:stretch;padding:22px 20px;gap:16px}.wn-ttl{font-size:21px}.wn-btn{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.wn-btn{animation:none}}
+/* 2026 수강 후기 전문(접이식) */
+.r26grid{column-count:1;column-gap:16px;}
+@media(min-width:768px){.r26grid{column-count:2;}}
+@media(min-width:1024px){.r26grid{column-count:3;}}
+.r26card{break-inside:avoid;background:rgb(var(--c-surface-container-lowest));border:1px solid rgb(var(--c-outline-variant));border-radius:16px;padding:22px 22px 18px;margin-bottom:16px;}
+.r26card .qm{font-family:Hahmlet,serif;font-size:28px;line-height:.9;color:rgb(var(--c-secondary)/.4);margin-bottom:4px;}
+.r26card p{font-size:14.5px;line-height:1.78;color:rgb(var(--c-on-surface));margin:0 0 16px;white-space:pre-line;text-align:justify;text-justify:inter-word;}
+.r26who{border-top:1px dashed rgb(var(--c-outline-variant));padding-top:12px;}
+.r26who .nm{display:block;font-size:13px;font-weight:700;color:rgb(var(--c-on-surface-variant));}
+.hl{font-weight:700;color:rgb(var(--c-on-surface));background:linear-gradient(transparent 58%, rgb(var(--c-secondary)/.22) 0);padding:0 1px;}
+.em{font-weight:700;color:rgb(var(--c-secondary));}
+.hugi-fold{position:relative;max-height:560px;overflow:hidden;}
+.hugi-fold.open{max-height:none;}
+.hugi-fade{position:absolute;bottom:0;left:0;right:0;height:240px;background:linear-gradient(rgb(var(--c-background)/0), rgb(var(--c-background)));pointer-events:none;}
+.hugi-fold.open .hugi-fade{display:none;}
+.hugi-btn{display:inline-flex;align-items:center;gap:8px;font-family:Hahmlet,serif;font-weight:700;font-size:15px;color:rgb(var(--c-secondary));background:rgb(var(--c-surface-container-lowest));border:1px solid rgb(var(--c-outline));border-radius:999px;padding:13px 30px;cursor:pointer;}
+.hugi-btn .ar{transition:transform .25s;}
+.hugi-fold.open ~ .hugi-ctr .hugi-btn .ar{transform:rotate(180deg);}
 </style>
 
 <!-- HERO -->
@@ -177,6 +195,20 @@
     <p class="text-body-md text-on-surface-variant mt-2">네이버 플레이스 실제 후기 · <a href="https://map.naver.com/p/search/오름 국어 학원/place/1493012091" target="_blank" rel="noopener" class="text-secondary font-semibold">네이버에서 더 보기 ↗</a></p>
   </div>
   <div class="rev-marquee"><div class="rev-track" id="revTrack"></div></div>
+
+  <div class="max-w-container-max mx-auto px-margin-desktop mt-14">
+    <div class="fi mb-7">
+      <h3 class="font-serif text-headline-md text-on-surface">수능이 끝난 뒤, 학생들이 남긴 기록</h3>
+      <p class="text-body-md text-on-surface-variant mt-2">2026년 12월 설문에서 게재에 동의한 가경T 수강 후기 전문 34편입니다. <a href="hugi.html" class="text-secondary font-semibold">후기 페이지에서 보기 →</a></p>
+    </div>
+    <div class="hugi-fold fi" id="hugiFold">
+      <div class="r26grid" id="hugiGrid"></div>
+      <div class="hugi-fade"></div>
+    </div>
+    <div class="text-center mt-7 fi hugi-ctr">
+      <button class="hugi-btn" id="hugiMore" type="button">후기 34편 모두 펼치기 <span class="ar">▾</span></button>
+    </div>
+  </div>
 </section>
 
 <!-- 성적 향상 실적 (예시 수치 — 실제 데이터 확보 전까지 숨김. 다시 보이려면 아래 section의 'hidden' 제거) -->
@@ -355,6 +387,24 @@
 <script>
   OREUM.shell('home');
   OREUM.reviews('revTrack');
+  (function(){
+    var grid=document.getElementById('hugiGrid'), fold=document.getElementById('hugiFold'), btn=document.getElementById('hugiMore');
+    if(!grid||!btn) return;
+    fetch('hugi.html').then(function(r){return r.text();}).then(function(t){
+      var doc=new DOMParser().parseFromString(t,'text/html');
+      var src=doc.querySelector('.r26grid');
+      if(!src) throw 0;
+      grid.innerHTML=src.innerHTML.split('r26card fi').join('r26card');
+    }).catch(function(){
+      fold.classList.add('open');
+      btn.outerHTML='<a class="hugi-btn" href="hugi.html">후기 전문 보러 가기 →</a>';
+    });
+    btn.addEventListener('click',function(){
+      var open=fold.classList.toggle('open');
+      btn.innerHTML=open?'후기 접기 <span class="ar">▾</span>':'후기 34편 모두 펼치기 <span class="ar">▾</span>';
+      if(!open) fold.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  })();
   OREUM.youtube('ytGrid');
   OREUM.reveal();
 </script>
