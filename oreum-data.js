@@ -71,7 +71,7 @@ window.SST_PERIODS = {
 
 // --- 정규반 강좌 (학교별) ---
 window.COURSES = [
-  { school:"고3 정규반", grade:3, teacher:"가경 T", textbook:"평가원 기출 + EBS 교재 + 국어 콘텐츠 다수 활용", features:["수능 대비 커리큘럼 진행","내신 대비 별도 클리닉"], schedules:[{day:"금",time:"19:00 - 22:00",status:"open"},{day:"토",time:"09:00 - 12:00",status:"open"}] },
+  { school:"고3 정규반", grade:3, teacher:"가경 T", textbook:"평가원 기출 + EBS 교재 + 국어 콘텐츠 다수 활용", features:["수능 대비 커리큘럼 진행","내신 대비 별도 클리닉"], schedules:[{day:"금",time:"19:00 - 22:00",status:"open"},{day:"토",time:"09:00 - 12:00",status:"closed"}] },
   { school:"군포고", grade:1, teacher:"은규 T", textbook:"공통국어 비상(박)", features:["학교 진도 맞춤 내신 대비","비내신 기간 문법 집중"], schedules:[{day:"토",time:"12:00 - 15:00",status:"open"},{day:"토",time:"14:00 - 17:00",status:"open"}] },
   { school:"군포중앙고", grade:1, teacher:"예담 T", textbook:"공통국어 비상(강)", features:["학교 진도 맞춤 내신 대비","비내신 기간 모의고사 집중"], schedules:[{day:"금",time:"16:30 - 19:30",status:"open"}] },
   { school:"산본고", grade:1, teacher:"은규 T", textbook:"공통국어 비상(박)", features:["학교 진도 맞춤 내신 대비","고난도 문법 집중 대비"], schedules:[{day:"목",time:"19:00 - 22:00",status:"open"},{day:"금",time:"19:00 - 22:00",status:"open"}] },
